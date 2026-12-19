@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Relay · 网页助手",
+  "version": "0.7.0",
+  "description": "识别当前网页并协助办理。内置中国联通 Skill，可选连接本机 Codex 学习其他网站。企业分析由你开启，数据仅保存在本机。",
+  "minimum_chrome_version": "121",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA81ec7mVYNrAO+AmXjpzbrINNtNabhpyxX9ovQuP5a6TKw8QCu1r8j/vLYvcRz8NenUwApWoC+2J6v+D9bRNF2iTnrB5hQ6dCtdxElLa/WVtsQHiG32G2jtUSr85YQQbB1lbrVYsq0TwHxopD65wvYJpYKAO4WcG6hFdKcdZfTP8WyGDPv4u3gEVxLXqtzezNKAx3qAxcNa+TJeKoVEbECa2fErzUELjmFmeEWAiE2iDV0PqbCl7BKq0c8LWYIr5ThcdH/iqPa2ZwDBfL7QFocP9wHl7WcDlrInsbHbXjtlAi75Enlqg8GV8B+9K8Zqvi2hmzhwTTo09I528jMTZ1UwIDAQAB",
+  "action": {
+    "default_title": "在本页打开或收起 Relay"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "nativeMessaging",
+    "storage"
+  ],
+  "optional_permissions": [
+    "downloads"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      }
+    }
+  },
+  "options_ui": {
+    "page": "enterprise.html",
+    "open_in_tab": true
+  }
+}

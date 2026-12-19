@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Relay · 网页助手</title>
+  <link rel="stylesheet" href="welcome.css">
+  <script defer src="welcome.js"></script>
+</head>
+<body>
+  <header>
+    <div class="word">
+      <svg width="35" height="35" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="12" fill="#1753D5"/>
+        <path d="M9.5 30V15.5C9.5 11.91 12.41 9 16 9H23C28.25 9 31 12.85 31 17C31 22 27.75 25 23 25H19.5L15.5 19H23A2.5 2.5 0 0 0 23 14H17.5A2 2 0 0 0 15.5 16V30Z" fill="white"/>
+        <path d="M19 23H25.8L31 31H24.2Z" fill="#65F6E3"/>
+      </svg>
+      Relay
+      <span id="edition">网页助手</span>
+    </div>
+    <div class="tools">
+      <button id="analytics" type="button" hidden>企业分析</button>
+      <button id="size" type="button" aria-pressed="false" aria-label="大字显示">Aa</button>
+      <button type="button" id="language">English</button>
+    </div>
+  </header>
+  <main>
+    <div class="story">
+      <div>
+        <div id="mode"><span></span><b id="mode-text">本机助手</b></div>
+        <h1 id="heading">想熟悉哪个网站？</h1>
+        <p id="intro">打开公开首页，在助手里开启「允许 Codex 理解页面」，再点「开始学习」。学习时就能提问，只有验证过的操作才可代办。</p>
+      </div>
+      <svg class="picture" width="290" height="196" fill="none" viewBox="0 0 290 196" aria-hidden="true">
+        <defs>
+          <linearGradient id="sheet" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#fff"/><stop offset="1" stop-color="#edf3ff"/>
+          </linearGradient>
+          <linearGradient id="base" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#d7eaff"/><stop offset="1" stop-color="#b4ccff"/>
+          </linearGradient>
+          <linearGradient id="tip" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#4e94fc"/><stop offset="1" stop-color="#164acc"/>
+          </linearGradient>
+          <filter id="soft" x="-30%" y="-30%" width="170%" height="190%">
+            <feDropShadow dx="1" dy="9" stdDeviation="8" flood-color="#2456ac" flood-opacity=".14"/>
+          </filter>
+        </defs>
+        <ellipse cx="147" cy="105" rx="134" ry="66" transform="rotate(-15 147 105)" stroke="#a6c2ec" stroke-dasharray="4 5"/>
+        <g transform="rotate(-10 132 95)">
+          <rect x="53" y="35" width="160" height="113" rx="15" fill="url(#base)" stroke="#91b3f2"/>
+        </g>
+        <g transform="rotate(5 145 99)" filter="url(#soft)">
+          <rect x="55" y="39" width="174" height="119" rx="14" fill="url(#sheet)" stroke="#8cb1eb"/>
+          <path d="M55 63h174" stroke="#c0d2f4"/>
+          <path d="M70 51h.3m8 0h.3m8 0h.3" stroke="#709bec" stroke-width="4" stroke-linecap="round"/>
+          <rect x="72" y="79" width="41" height="60" rx="7" fill="#e4eeff"/>
+          <rect x="81" y="90" width="23" height="5" rx="2.5" fill="#87adf0"/>
+          <path d="M83 106h18m-18 10h11" stroke="#aac6fa" stroke-width="4" stroke-linecap="round"/>
+          <path d="M131 85h62m-62 13h43" stroke="#90b1f2" stroke-width="7" stroke-linecap="round"/>
+          <rect x="123" y="108" width="76" height="32" rx="10" fill="#d1e4ff" stroke="#4786ee" stroke-dasharray="4 3"/>
+          <rect x="128" y="113" width="66" height="22" rx="6" fill="#306be5"/>
+          <path d="M141 124h28m6 0h8m-4-4 4 4-4 4" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g filter="url(#soft)">
+          <path d="m178 131 16 43a3 3 0 0 0 5 .5l7-12 14 13 9-10-13-13 13-6a3 3 0 0 0-.5-5z" fill="url(#tip)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="223" cy="54" r="21" fill="#fff"/>
+          <circle cx="223" cy="54" r="17" fill="#0caa90"/>
+          <path d="m215 54 5 5 11-12" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <circle cx="26" cy="112" r="5" fill="#82a8f7"/>
+        <path d="M48 46c0-7 4-11 11-11-7 0-11-4-11-11 0 7-4 11-11 11 7 0 11 4 11 11Z" fill="#5c91f5"/>
+        <path d="M257 117c0-7 4-11 11-11-7 0-11-4-11-11 0 7-4 11-11 11 7 0 11 4 11 11Z" fill="#31b9ab"/>
+      </svg>
+    </div>
+    <form id="launch" novalidate>
+      <label id="url-label" class="sr-only" for="url">网站地址</label>
+      <div class="entry">
+        <svg class="line" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+        </svg>
+        <input id="url" placeholder="粘贴 SaaS 首页网址或输入域名" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="4000" aria-describedby="intro status">
+        <button id="go" type="submit"><span id="action">打开网站</span>
+          <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p id="version-warning" role="alert" hidden></p>
+    </form>
+    <div class="shortcut">
+      <svg class="line" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 10h.1m3.8 0h.1m3.8 0h.1m3.8 0h.1M8 14h8"/>
+      </svg>
+      <span id="on-site">网页上没看到助手？按</span>
+      <span class="keys"><kbd id="alt">⌥</kbd><kbd>Shift</kbd><kbd>R</kbd></span>
+      <span id="toggle">或点工具栏的 Relay 图标。</span>
+    </div>
+    <section id="directory" aria-labelledby="saved-title" hidden>
+      <div class="directory-heading">
+        <h2 id="saved-title">本机已学操作</h2>
+        <div class="directory-tools">
+          <button type="button" id="show-all" aria-controls="saved-sites" aria-expanded="false" hidden></button>
+          <button type="button" id="manage-manuals" aria-haspopup="dialog" aria-controls="manuals">管理手册</button>
+        </div>
+      </div>
+      <p id="directory-note"></p>
+      <ol id="saved-sites" role="list"></ol>
+    </section>
+    <ol id="features">
+      <li><span class="number">01</span>
+        <h2 id="learn-title">打开本站记忆</h2>
+        <p id="learn-text">在助手里点「本站记忆」。开启后，操作步骤只存本机，可随时清除。</p>
+      </li>
+      <li><span class="number">02</span>
+        <h2 id="guide-title">接着刚才办</h2>
+        <p id="guide-text">在原页面点「我卡住了」。建议合适时，点「帮我接着办」。</p>
+      </li>
+      <li><span class="number">03</span>
+        <h2 id="reuse-title">换个条件再办</h2>
+        <p id="reuse-text">选可用的已学操作，改日期等条件。每次代办都需要你确认。</p>
+      </li>
+    </ol>
+  </main>
+  <footer>
+    <details id="privacy">
+      <summary>
+        <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5zM8 12l3 3 5-6"/></svg>
+        <span id="privacy-title">访问权限与隐私</span>
+        <svg class="line arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div>
+        <p id="access"></p>
+        <p id="privacy-text">Relay 在临时浏览器里练习公开功能，不带入你的登录状态。开启页面理解后，Codex 会收到必要的脱敏页面文字、问题、确认的条件和结果片段。发送遮挡后的截图需另行允许。</p>
+        <p id="memory-text">「本站记忆」和「企业视角」里的「求助记录」要分别开启。两者只在本机保存，可分别停用或清除。</p>
+        <p id="control-text">每次自动代办前都需要你确认。学习和代办可随时停止。请勿在助手中输入密码、验证码或支付信息。</p>
+      </div>
+    </details>
+    <span id="context">仅限公开网页 · 企业求助记录需单独开启</span>
+  </footer>
+  <dialog id="manuals" aria-labelledby="manual-title" aria-describedby="manual-note">
+    <div class="manual-head">
+      <h2 id="manual-title"></h2>
+      <button type="button" id="manual-dismiss" autofocus></button>
+    </div>
+    <p id="manual-note"></p>
+    <p id="manual-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <ol id="manual-items" role="list"></ol>
+    <div id="manual-pagination" hidden>
+      <button type="button" id="manual-prev"></button>
+      <span id="manual-index"></span>
+      <button type="button" id="manual-next"></button>
+    </div>
+    <div id="manual-actions" hidden>
+      <button type="button" id="manual-cancel"></button>
+      <button type="button" id="manual-confirm"></button>
+    </div>
+  </dialog>
+</body>
+</html>

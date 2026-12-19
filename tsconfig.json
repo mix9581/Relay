@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "force",
+    "strict": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "core",
+    "extension",
+    "site-skills",
+    "enterprise",
+    "shared",
+    "ui",
+    "intelligence",
+    "host"
+  ],
+  "exclude": [
+    "**/.work/**",
+    "**/node_modules",
+    "out",
+    ".quality"
+  ]
+}
