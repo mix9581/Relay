@@ -1,0 +1,194 @@
+/* The original operator page stays mounted while the enterprise pane is toggled. */
+@media (max-width: 1023px) {
+  #stage-link {
+    display: none;
+  }
+}
+body.stage {
+  --right: 44%;
+  width: calc(100% - var(--right));
+}
+#live-screen {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: var(--right);
+  height: 100dvh;
+  border: 0;
+  border-left: 1px solid #cad3dd;
+  background: #fafafa;
+  z-index: 22;
+}
+.stage .topline {
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 0 19px;
+  gap: 12px;
+}
+.stage .title-tag,
+.stage .privacy .long,
+.stage .tools .leave,
+.stage .org span {
+  display: none;
+}
+.stage .privacy {
+  justify-content: flex-start;
+}
+.stage .tools {
+  gap: 10px;
+  font-size: 13px;
+}
+.stage #stage-link,
+.stage #live-link {
+  padding-inline: 10px;
+}
+.stage .workspace {
+  width: calc(100% - 95px);
+  margin: 18px 18px 0 77px;
+}
+body.stage[data-edge='right'] .workspace {
+  margin-inline: 18px 77px;
+}
+.stage .portal {
+  --pad: clamp(18px, 1.6vw, 30px);
+}
+.stage .portal-head {
+  padding-block: 14px 6px;
+}
+.stage nav {
+  justify-content: space-between;
+  gap: 10px;
+}
+.stage nav button {
+  font-size: 14px;
+}
+.stage #page {
+  min-height: 405px;
+  padding-block: 18px;
+}
+.stage .bill-strip {
+  gap: 18px;
+  margin: 14px 0;
+}
+.stage .bill-total {
+  padding: 14px;
+}
+.stage .bill-total strong {
+  font-size: 28px;
+}
+.stage h1 {
+  font-size: 22px;
+}
+.stage .org {
+  font-size: 18px;
+}
+.stage th,
+.stage td {
+  padding: 10px 6px;
+}
+.stage .sheet {
+  margin-top: 14px;
+}
+.stage .handover {
+  padding-top: 13px;
+  margin-top: 17px;
+}
+.stage .handover span {
+  line-height: 1.45;
+}
+.stage .invoice-total {
+  padding: 13px 15px;
+  margin-top: 14px;
+}
+.stage #invoice-form > label {
+  gap: 12px;
+  grid-template-columns: 96px 1fr;
+  margin-top: 11px;
+}
+.stage #invoice-form > label input {
+  padding: 9px 12px;
+}
+.stage #invoice-form fieldset {
+  margin-bottom: 14px;
+}
+.stage .toast,
+.stage #task-bar {
+  left: 28%;
+  max-width: 47%;
+}
+.stage footer {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  width: calc(100% - 60px);
+  font-size: 12px;
+  padding: 16px 0;
+}
+.stage #drawer:not(:has(.tasks)) {
+  position: fixed;
+  top: 95px;
+  left: 76px;
+  width: min(310px, 40%);
+  max-height: calc(100dvh - 125px);
+  box-shadow: 0 16px 55px #10234c38;
+  z-index: 20;
+}
+.stage[data-edge='right'] #drawer:not(:has(.tasks)) {
+  right: calc(var(--right) + 76px);
+  left: auto;
+}
+@media (max-width: 1175px) {
+  .stage .tools button span,
+  .stage .customer span,
+  .stage .period span,
+  .stage .invoice-total small {
+    display: none;
+  }
+  .stage .bill-total {
+    padding: 11px;
+  }
+  .stage .bill-total .light {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .stage .under span,
+  .stage .under button,
+  .stage .summary button {
+    font-size: 12px;
+  }
+  .stage .customer {
+    gap: 6px;
+  }
+  .stage .tools button {
+    width: 34px;
+    justify-content: center;
+  }
+  .stage .sheet th,
+  .stage .sheet td {
+    font-size: 13px;
+  }
+}
+@media (max-height: 780px) {
+  .stage .workspace {
+    margin-top: 10px;
+  }
+  .stage #page {
+    padding-block: 12px;
+    min-height: 350px;
+  }
+  .stage .portal-head {
+    padding-block: 8px 0;
+  }
+  .stage .sheet {
+    margin-top: 8px;
+  }
+  .stage nav button {
+    padding-block: 11px;
+  }
+  .stage .invoice-total {
+    padding: 8px 14px;
+    margin-top: 9px;
+  }
+  .stage #invoice-form {
+    margin-top: 10px;
+  }
+}

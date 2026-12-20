@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="帮我办 Say Go 是一款智能网页助手。在网页上查账单、预填发票、汇总报销明细，最后一步由你确认。在线体验网页帮办与企业数据看板，下载 Chrome 插件。">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="帮我办 Say Go · 说一声，帮你办。">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="让网页助手替你找入口、看懂账单、准备资料。体验 BayHack 2026 参赛作品。">
+  <meta property="og:image" content="https://aicxa4ed-saygo.web.atomhouse.cn/sky.png">
+  <link rel="icon" href="favicon.png">
+  <link rel="preload" href="cloud.jpg" as="image">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="go.css">
+  <title>帮我办 Say Go · 智能网页助手</title>
+  <script defer src="site.js"></script>
+  <script defer src="flight.js"></script>
+  <script defer src="assistant.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-team" viewBox="0 0 24 24"><path d="M10.21 13.77C10.106 13.636 9.902 13.642 9.806 13.782L5.879 19.494C5.461 20.102 6.081 20.885 6.769 20.618L12.875 18.243C13.186 18.122 13.293 17.734 13.088 17.47Z" fill="#79A8FF" stroke="none"/>
+  <path d="M1 9.5C1 8.9 1.37 8.33 1.94 8.11L20.55 1.08C20.7 1.02 20.85 1 21 1C21.83 1 22.5 1.67 22.5 2.5C22.5 2.68 22.47 2.84 22.41 3L15.64 21.53C15.42 22.13 14.85 22.5 14.25 22.5C13.72 22.5 13.22 22.21 12.96 21.77L8.908 14.828C8.729 14.521 8.79 14.129 9.056 13.892L14.956 8.604C15.24 8.35 14.904 7.907 14.583 8.111L7.407 12.669C7.276 12.751 7.115 12.769 6.969 12.717L1.9 10.89C1.35 10.67 1 10.1 1 9.5Z" fill="#225BFF" stroke="none"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.09-.745.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-chrome" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4"/><circle cx="12" cy="12" r="4.4"/><path d="M12 7.6h9.36M15.81 14.2l-4.67 8.1M8.19 14.2 3.55 6.13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="m10.3 8.35 5.4 3.65-5.4 3.65Z" fill="currentColor" stroke-width="1.1"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 5.5C4 4.119 5.119 3 6.5 3L17.5 3C18.881 3 20 4.119 20 5.5L20 20.098C20 20.491 19.568 20.73 19.235 20.522L16.265 18.666C16.103 18.564 15.897 18.564 15.735 18.666L12.265 20.834C12.103 20.936 11.897 20.936 11.735 20.834L8.265 18.666C8.103 18.564 7.897 18.564 7.735 18.666L4.765 20.522C4.432 20.73 4 20.491 4 20.098Z"/>
+  <path d="M9 7L12 10L15 7"/>
+  <path d="M12 10L12 15.5"/>
+  <path d="M9 12L15 12"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M9 21L6 21C4.619 21 3.5 19.881 3.5 18.5L3.5 5.5C3.5 4.119 4.619 3 6 3L13.086 3C13.351 3 13.605 3.105 13.793 3.293L18.707 8.207C18.895 8.395 19 8.649 19 8.914L19 9"/>
+  <path d="M13 3.5L13 7.5C13 8.328 13.672 9 14.5 9L18.5 9"/>
+  <path d="M7.5 9L9 9"/>
+  <path d="M7.5 13L9 13"/>
+  <path d="M16.5 12.5C18.985 12.5 21 14.515 21 17C21 19.485 18.985 21.5 16.5 21.5C14.015 21.5 12 19.485 12 17C12 14.515 14.015 12.5 16.5 12.5Z"/>
+  <path d="M15 17L16 18L18 16"/></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M11.329 2.835C11.751 2.624 12.249 2.624 12.671 2.835L20.171 6.585C20.679 6.839 21 7.359 21 7.927L21 16.073C21 16.641 20.679 17.161 20.171 17.415L12.671 21.165C12.249 21.376 11.751 21.376 11.329 21.165L3.829 17.415C3.321 17.161 3 16.641 3 16.073L3 7.927C3 7.359 3.321 6.839 3.829 6.585Z"/>
+  <path d="M3.5 7.5L12 12L20.5 7.5"/>
+  <path d="M12 12L12 21"/>
+  <path d="M7.5 5L16.5 9.5L16.5 12.5"/></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 13C3 6.6 6 3 12 3C18 3 21 6.6 21 13"/>
+  <path d="M3 12.75C3 11.784 3.784 11 4.75 11L5.75 11C6.716 11 7.5 11.784 7.5 12.75L7.5 16.25C7.5 17.216 6.716 18 5.75 18L4.75 18C3.784 18 3 17.216 3 16.25Z"/>
+  <path d="M16.5 12.75C16.5 11.784 17.284 11 18.25 11L19.25 11C20.216 11 21 11.784 21 12.75L21 16.25C21 17.216 20.216 18 19.25 18L18.25 18C17.284 18 16.5 17.216 16.5 16.25Z"/>
+  <path d="M21 16C21 19.25 18.75 21 15.5 21L12 21"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3.75 9C5 5.5 8 3 12 3C17 3 21 7 21 12C21 17 17 21 12 21C8 21 5 18.5 3.5 15"/>
+  <path d="M3 4.5L3 9C3 9.276 3.224 9.5 3.5 9.5L8 9.5"/>
+  <path d="M12 7.5L12 11.789C12 11.923 12.059 12.049 12.162 12.135L15 14.5"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-panels-top-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M9 21V9" /></symbol>
+<symbol id="i-chart-no-axes-column" viewBox="0 0 24 24"><path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" /></symbol>
+<symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" />
+  <rect x="3" y="14" width="7" height="7" rx="1" />
+  <circle cx="17.5" cy="17.5" r="3.5" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="M12 5v14" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+</defs></svg>
+  <header class="bar">
+    <div class="wrap nav-layout">
+      <a href="#top" class="brand" aria-label="Say Go 帮我办首页"><img src="plane.svg" width="34" height="34" alt="">Say Go<span>帮我办</span></a>
+      <nav id="nav" aria-label="主要导航">
+        <a href="#features">产品功能</a><a href="#business">企业看板</a><a href="#about">关于我们</a><a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-end">
+        <a class="git" aria-label="GitHub 源码" href="https://github.com/mix9581/Relay" rel="noopener noreferrer" target="_blank"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg> <span>GitHub</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="btn primary compact" href="Relay-Chrome-0.7.0.zip" download data-download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> 下载插件</a>
+        <button id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="skyway" aria-hidden="true">
+        <svg class="stream" viewBox="0 0 440 142" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fold" x1="0" y1=".3" x2="1" y2=".7">
+              <stop stop-color="#1554f9"/><stop offset=".25" stop-color="#3d97fc"/><stop offset=".39" stop-color="#fff"/><stop offset=".59" stop-color="#fff"/><stop offset=".76" stop-color="#6f9ceb"/><stop offset=".96" stop-color="#fff"/>
+            </linearGradient>
+            <linearGradient id="ink"><stop stop-color="#fff"/><stop offset=".68" stop-color="#fcfdff"/><stop offset="1" stop-color="#0654ff"/></linearGradient>
+          </defs>
+          <path fill="url(#fold)" d="M-5 76C86 137 195 134 265 76C306 42 277 -5 233 15C195 32 208 92 280 113C317 124 363 112 440 85Q343 128 277 120C201 107 184 38 225 12C270 -16 313 27 273 76C223 134 77 163 -5 111Z"/>
+          <path fill="url(#ink)" d="M-5 76C77 118 202 143 271 71C205 147 60 140 -5 96Z"/>
+        </svg>
+        <div class="glider">
+          <svg viewBox="215 203 818 434" width="818" height="434">
+            <defs><clipPath id="paper-cut"><path d="M219 432.5 981 230.2 1027 207 1029.3 214 1008 226.7 618.5 568.9 541 541 294 632.8 314.7 602.5Q321.5 578.5 311.7 487.2Q254 460 219 432.5Z"/></clipPath></defs>
+            <image href="wing.jpg" width="1248" height="832" clip-path="url(#paper-cut)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="wrap stage">
+        <div class="hero-copy">
+          <h1 id="headline"><span class="wordmark">Say <button id="fly" aria-label="Go，重播起飞动画" title="再飞一次">Go</button></span><span class="claim">说一声，帮你办。</span></h1>
+          <p>网页助手帮你查账单、开发票，<span>最后一步由你确认。</span></p>
+          <div class="buttons">
+            <a class="btn primary" href="Relay-Chrome-0.7.0.zip" download data-download><svg class="ic" aria-hidden="true"><use href="#i-chrome"/></svg> 下载 Chrome 插件</a>
+            <a class="btn glass" href="demo.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> 在线体验</a>
+          </div>
+        </div>
+        <div class="float-zone">
+          <section class="helper" id="helper" aria-label="模拟插件">
+            <div class="helper-top">
+              <div class="helper-brand"><img src="plane.svg" width="27" height="27" alt="">帮我办</div>
+              <a class="open-lab" href="demo.html" target="_blank" rel="noopener" aria-label="打开营业厅模拟体验"><span>模拟体验 <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a>
+              <button id="shrink" aria-label="收起助手" title="收起助手"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            </div>
+            <div id="home-screen">
+              <a class="service" data-action="invoice" href="demo.html#invoice" target="_blank" rel="noopener"><i><svg class="ic" aria-hidden="true"><use href="#i-invoice"/></svg></i><span>开具电子发票<small>按账期填好发票资料</small></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+              <a class="service" data-action="explain" href="demo.html#explain" target="_blank" rel="noopener"><i><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></i><span>查看话费变化<small>对比两个月的账单明细</small></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+              <a class="service" data-action="batch" href="demo.html#batch" target="_blank" rel="noopener"><i><svg class="ic" aria-hidden="true"><use href="#i-panels-top-left"/></svg></i><span>汇总三个月账单<small>生成可下载的报销明细</small></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+            </div>
+          </section>
+          <button id="reopen" hidden aria-label="展开助手"><img src="plane.svg" alt="" width="32" height="32">帮我办</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="wrap band product" aria-labelledby="feature-head">
+      <div>
+        <div class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-puzzle"/></svg> 浏览器插件</div>
+        <h2 id="feature-head">从查账单到开发票</h2>
+        <p class="lede">每个月报销，最花时间的可能是找入口、核对费用。试着切换下面的步骤，看看助手能替你做什么。</p>
+        <div class="steps" role="group" aria-label="选择办理步骤">
+          <button data-step="0" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-panels-top-left"/></svg>找到业务入口 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          <button data-step="1" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg>看懂费用变化 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          <button data-step="2" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-invoice"/></svg>核对后亲自提交 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
+        <a href="demo.html" class="text-link" target="_blank" rel="noopener">打开模拟营业厅 <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+      <div class="showcase">
+        <div class="mock" aria-live="polite">
+          <div class="win"><i></i><i></i><i></i><span><svg class="ic" aria-hidden="true"><use href="#i-panels-top-left"/></svg> 网上营业厅 · 模拟</span></div>
+          <div class="mock-content">
+            <div class="scene">
+              <p class="section-note">我的业务</p>
+              <h3>常用服务</h3>
+              <div class="tiles">
+                <div class="chosen"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg> 月账单查询</div>
+                <div><svg class="ic" aria-hidden="true"><use href="#i-invoice"/></svg> 发票管理</div>
+                <div><svg class="ic" aria-hidden="true"><use href="#i-package"/></svg> 我的套餐</div>
+                <div><svg class="ic" aria-hidden="true"><use href="#i-headset"/></svg> 在线客服</div>
+              </div>
+              <div class="tip"><img src="plane.svg" width="23" height="23" alt="">已找到月账单入口，可以查看 11 月的明细。</div>
+            </div>
+            <div class="scene" hidden>
+              <p class="section-note">11 月账单</p>
+              <h3>¥96.00</h3>
+              <dl><div><dt>套餐月费</dt><dd>¥79.00</dd></div><div><dt>流量加油包</dt><dd>¥10.00</dd></div><div><dt>国内通话费</dt><dd>¥7.00</dd></div></dl>
+              <div class="tip"><img src="plane.svg" width="23" height="23" alt="">比 10 月多了 13 元，其中流量包多 10 元，通话费多 3 元。</div>
+            </div>
+            <div class="scene" hidden>
+              <p class="section-note">月结发票</p>
+              <h3>核对开票信息</h3>
+              <dl><div><dt>账期</dt><dd>2026 年 11 月</dd></div><div><dt>发票抬头</dt><dd>个人</dd></div><div><dt>开票金额</dt><dd>¥96.00</dd></div></dl>
+              <div class="tip"><img src="plane.svg" width="23" height="23" alt="">已准备好开票资料。请在原网页核对无误后，亲自点击提交。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="enterprise" id="business" aria-labelledby="data-head">
+      <div class="wrap band data-grid">
+        <div class="description">
+          <div class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-chart-no-axes-column"/></svg> 企业数据看板</div>
+          <h2 id="data-head">用户卡在哪一步？</h2>
+          <p class="lede">同屏看一次开票，观察用户在哪一步停留、AI 填了哪些项，以及用户最后有没有确认。转化漏斗使用独立的历史演示数据。</p>
+          <div class="choices" role="group" aria-label="选择演示业务">
+            <button data-case="0" aria-pressed="true">129 元套餐</button>
+            <button data-case="1" aria-pressed="false">月结发票</button>
+            <button data-case="2" aria-pressed="false">账单下载</button>
+          </div>
+          <div class="finding" aria-live="polite">
+            <h3 id="observation"></h3>
+            <p id="suggestion"></p>
+          </div>
+          <div class="entry-links"><a href="demo.html#stage" target="_blank" rel="noopener" class="text-link">体验开票联动 <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="insights.html" target="_blank" rel="noopener" class="text-link">打开完整企业看板 <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+        </div>
+        <div class="chart">
+          <div class="chart-caption"><h3>业务转化漏斗</h3><span>演示数据</span></div>
+          <p id="chart-name"></p>
+          <div class="kpis">
+            <div>入口点击率<b id="ctr"></b></div>
+            <div>最终提交率<b id="submit"></b></div>
+            <div>核验办成率<b id="success"></b></div>
+          </div>
+          <ol id="funnel"></ol>
+          <div class="chart-note">按办理次数统计 · 2026.12.13 至 12.19</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap band about" id="about" aria-labelledby="team-head">
+      <div class="team-card">
+        <svg aria-hidden="true" viewBox="0 0 440 206" fill="none">
+          <path d="M-32 136C52 161 153 48 124 39C93 30 104 116 182 95C213 87 238 71 288 48" stroke="#7CA7FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+          <path d="M-7 191C85 232 241 102 339 119" stroke="#B5CFFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+          <g transform="translate(280 0) rotate(17) scale(3.8)"><use href="#i-team" width="24" height="24"/></g>
+          <g transform="translate(363 93) rotate(42) scale(2)"><use href="#i-team" width="24" height="24"/></g>
+          <g transform="translate(35 78) rotate(-10) scale(1.5)"><use href="#i-team" width="24" height="24"/></g>
+        </svg>
+        <div><b>BayHack 2026</b><span>大湾区黑客松 · 产业协作 · 软件赛道</span></div>
+        <a href="https://bayhack.cn/" aria-label="前往大湾区黑客松官网" title="赛事官网" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+      <div>
+        <div class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-shapes"/></svg> 关于我们</div>
+        <h2 id="team-head">我们是 Say Go 团队</h2>
+        <p class="lede">每个月都要重新找一次开票入口，这件事能不能省掉？我们从这个问题出发，把网页操作、交互设计和企业数据分析放进了同一个产品。</p>
+        <p class="lede">「帮我办」是我们参加 BayHack 2026 大湾区黑客松产业协作主题的作品。欢迎来 GitHub 看源码，告诉我们你最想省掉哪一步。</p>
+        <a href="https://github.com/mix9581/Relay/issues" target="_blank" rel="noopener noreferrer" class="text-link"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg> 和团队交流 <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap band faq" id="faq" aria-labelledby="faq-head">
+      <div><div class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg> 使用帮助</div><h2 id="faq-head">常见问题</h2></div>
+      <div class="questions">
+        <details><summary>安装后为什么显示 Relay？<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Say Go「帮我办」是产品名，当前公开版插件和代码仓库沿用 Relay。下载的是 Chrome 扩展压缩包，网页中的晴空界面是可交互原型，和安装版的外观、功能有区别。</p><button class="text-link" id="instructions">查看安装步骤 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></details>
+        <details><summary>哪些网站可以用？<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>公开版优先适配中国联通网上营业厅，支持查账、准备发票、查套餐和整理客服问题等业务。学习其他网站的操作需要配套的本机 Codex 环境，实际支持范围取决于网站与页面结构。</p></details>
+        <details><summary>会替我提交申请或付款吗？<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>登录、验证、提交、付款和发送消息都由你决定。助手可以帮你找到入口、整理资料或写好草稿，等待你在原网页核对并操作。</p></details>
+        <details><summary>企业能看到我的账单和聊天内容吗？<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>公开版企业分析默认关闭。开启后，分类记录保存在本机，最多保留近 30 天的 500 条，可筛选后手动导出。本站看板展示模拟业务数据，完整转化、求助与节时分析还需企业接入相应事件。</p></details>
+        <details><summary>不安装也能试用吗？<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>可以。<a href="demo.html" target="_blank" rel="noopener">模拟营业厅</a>使用预设账单，可以让侧边助手填发票、核话费、整理报销单。所有操作都在本机模拟。<a href="insights.html" target="_blank" rel="noopener">企业看板</a>可在同一浏览器联动模拟开票，只同步步骤和用时，不含表单内容。历史演示与导入报告分开查看。请勿在演示中输入个人敏感信息。</p></details>
+      </div>
+    </section>
+    <section class="takeoff" aria-label="下载插件">
+      <div class="wrap">
+        <h2>下一次，<span>Say <b>Go</b></span></h2>
+        <a class="btn primary" href="Relay-Chrome-0.7.0.zip" download data-download><svg class="ic" aria-hidden="true"><use href="#i-chrome"/></svg> 下载 Chrome 插件</a>
+        <p>Relay 0.7.0 · Chrome 121 及以上 · ZIP</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img width="28" height="28" src="plane.svg" alt="">Say Go<span>帮我办</span></a>
+    <a href="https://github.com/mix9581/Relay" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+    <a href="notices.txt" target="_blank" rel="noopener">第三方许可</a>
+    <a href="#top">回到顶部 <svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="install-title" id="install">
+    <div class="dialog-top"><h2 id="install-title">安装 Chrome 插件</h2><button id="close" aria-label="关闭安装说明"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p>桌面版 Chrome 121 及以上 · Relay 0.7.0</p>
+    <ol>
+      <li>解压 <b>Relay-Chrome-0.7.0.zip</b>。</li>
+      <li>把下方地址粘贴到 Chrome 地址栏，打开右上角的「开发者模式」。<button id="copy">chrome://extensions/ <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><span role="status" id="copied"></span></li>
+      <li>点击「加载已解压的扩展程序」，选择包含 manifest.json 的 <b>extension</b> 文件夹。</li>
+      <li>从工具栏打开 <b>Relay</b>，按引导完成设置。</li>
+    </ol>
+    <div class="buttons"><a class="btn primary compact" download href="Relay-Chrome-0.7.0.zip"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> 下载 ZIP</a><a href="https://github.com/mix9581/Relay/tree/main/releases" class="text-link" target="_blank" rel="noopener">GitHub 备用下载 <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+  </dialog>
+</body>
+</html>

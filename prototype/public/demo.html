@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>模拟网上营业厅 · 帮我办 Say Go</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="stage.css">
+  <link rel="stylesheet" href="go.css">
+  <link rel="stylesheet" href="talk.css">
+  <script defer src="live.js"></script>
+  <script defer src="profile.js"></script>
+  <script defer src="rail.js"></script>
+  <script defer src="assistant.js"></script>
+  <script defer src="talk.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body data-edge="left">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-team" viewBox="0 0 24 24"><path d="M10.21 13.77C10.106 13.636 9.902 13.642 9.806 13.782L5.879 19.494C5.461 20.102 6.081 20.885 6.769 20.618L12.875 18.243C13.186 18.122 13.293 17.734 13.088 17.47Z" fill="#79A8FF" stroke="none"/>
+  <path d="M1 9.5C1 8.9 1.37 8.33 1.94 8.11L20.55 1.08C20.7 1.02 20.85 1 21 1C21.83 1 22.5 1.67 22.5 2.5C22.5 2.68 22.47 2.84 22.41 3L15.64 21.53C15.42 22.13 14.85 22.5 14.25 22.5C13.72 22.5 13.22 22.21 12.96 21.77L8.908 14.828C8.729 14.521 8.79 14.129 9.056 13.892L14.956 8.604C15.24 8.35 14.904 7.907 14.583 8.111L7.407 12.669C7.276 12.751 7.115 12.769 6.969 12.717L1.9 10.89C1.35 10.67 1 10.1 1 9.5Z" fill="#225BFF" stroke="none"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 5.5C4 4.119 5.119 3 6.5 3L17.5 3C18.881 3 20 4.119 20 5.5L20 20.098C20 20.491 19.568 20.73 19.235 20.522L16.265 18.666C16.103 18.564 15.897 18.564 15.735 18.666L12.265 20.834C12.103 20.936 11.897 20.936 11.735 20.834L8.265 18.666C8.103 18.564 7.897 18.564 7.735 18.666L4.765 20.522C4.432 20.73 4 20.491 4 20.098Z"/>
+  <path d="M9 7L12 10L15 7"/>
+  <path d="M12 10L12 15.5"/>
+  <path d="M9 12L15 12"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M9 21L6 21C4.619 21 3.5 19.881 3.5 18.5L3.5 5.5C3.5 4.119 4.619 3 6 3L13.086 3C13.351 3 13.605 3.105 13.793 3.293L18.707 8.207C18.895 8.395 19 8.649 19 8.914L19 9"/>
+  <path d="M13 3.5L13 7.5C13 8.328 13.672 9 14.5 9L18.5 9"/>
+  <path d="M7.5 9L9 9"/>
+  <path d="M7.5 13L9 13"/>
+  <path d="M16.5 12.5C18.985 12.5 21 14.515 21 17C21 19.485 18.985 21.5 16.5 21.5C14.015 21.5 12 19.485 12 17C12 14.515 14.015 12.5 16.5 12.5Z"/>
+  <path d="M15 17L16 18L18 16"/></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M11.329 2.835C11.751 2.624 12.249 2.624 12.671 2.835L20.171 6.585C20.679 6.839 21 7.359 21 7.927L21 16.073C21 16.641 20.679 17.161 20.171 17.415L12.671 21.165C12.249 21.376 11.751 21.376 11.329 21.165L3.829 17.415C3.321 17.161 3 16.641 3 16.073L3 7.927C3 7.359 3.321 6.839 3.829 6.585Z"/>
+  <path d="M3.5 7.5L12 12L20.5 7.5"/>
+  <path d="M12 12L12 21"/>
+  <path d="M7.5 5L16.5 9.5L16.5 12.5"/></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 13C3 6.6 6 3 12 3C18 3 21 6.6 21 13"/>
+  <path d="M3 12.75C3 11.784 3.784 11 4.75 11L5.75 11C6.716 11 7.5 11.784 7.5 12.75L7.5 16.25C7.5 17.216 6.716 18 5.75 18L4.75 18C3.784 18 3 17.216 3 16.25Z"/>
+  <path d="M16.5 12.75C16.5 11.784 17.284 11 18.25 11L19.25 11C20.216 11 21 11.784 21 12.75L21 16.25C21 17.216 20.216 18 19.25 18L18.25 18C17.284 18 16.5 17.216 16.5 16.25Z"/>
+  <path d="M21 16C21 19.25 18.75 21 15.5 21L12 21"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-log-in" viewBox="0 0 24 24"><path d="m10 17 5-5-5-5" />
+  <path d="M15 12H3" />
+  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-shortcuts" viewBox="0 0 24 24"><path d="M10 5h11m-11 7h11m-11 7h11M2.5 5l1 1 2.3-2.5M2.5 12l1 1 2.3-2.5M2.5 19l1 1 2.3-2.5"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="4.1"/><path d="M4.4 20.5v-.8c0-3.7 3.3-5.5 7.6-5.5s7.6 1.8 7.6 5.5v.8Z"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 4v16"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12q3-7 10-7t10 7q-3 7-10 7T2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-closed" viewBox="0 0 24 24"><path d="M2 3l20 18M8.5 5.6A12 12 0 0 1 12 5q7 0 10 7a14 14 0 0 1-3 4.4M5.1 7.1A15 15 0 0 0 2 12q3 7 10 7 2.3 0 4.2-.8M9.4 10.5a3 3 0 0 0 4 4.2"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+<symbol id="i-shrink" viewBox="0 0 24 24"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m0 6v-6H5"/></symbol>
+<symbol id="i-compose" viewBox="0 0 24 24"><path d="M11 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-5M16.8 3.3a2.75 2.75 0 0 1 3.9 3.9L12 16l-5 1 1-5Z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" fill="currentColor" rx="2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.3 7.7-2.6 6-6 2.6 2.6-6Z"/><path d="m10.3 10.3 3.4 3.4"/></symbol>
+<symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+</defs></svg>
+  <header class="topline">
+    <a class="brand" href="index.html" aria-label="返回帮我办 Say Go 官网"><img src="plane.svg" width="28" height="28" alt="">Say Go<span>帮我办</span></a>
+    <span class="title-tag">在线体验</span>
+    <div class="privacy"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg> <span>模拟营业厅</span><span class="long"> · 仅使用示例资料，不会办理真实业务</span></div>
+    <div class="tools">
+      <a id="stage-link" href="demo.html#stage" aria-label="同屏演示" title="同屏演示"><svg class="ic" aria-hidden="true"><use href="#i-split"/></svg><span>同屏演示</span></a>
+      <a id="live-link" href="insights.html#live" target="_blank" rel="opener" title="在新窗口打开企业看板">企业看板<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <button data-op="reset" title="重置体验" aria-label="重置体验"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg> <span>重置体验</span></button>
+      <a class="leave" href="index.html" aria-label="返回官网"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> <span>返回官网</span></a>
+    </div>
+  </header>
+
+  <div id="rail" role="group" aria-label="帮我办快捷工具" aria-describedby="pin-guide">
+    <button type="button" id="profile-pin" aria-haspopup="dialog" aria-controls="profile-dialog" aria-label="个人资料" data-tip="个人资料">
+      <svg class="ic" aria-hidden="true"><use href="#i-person"/></svg>
+    </button>
+    <button type="button" id="chat-pin" aria-label="快捷操作" aria-controls="drawer" aria-expanded="false" data-tip="快捷操作">
+      <svg class="ic" aria-hidden="true"><use href="#i-shortcuts"/></svg>
+    </button>
+    <button type="button" id="expand-pin" aria-label="放大对话" aria-expanded="false" aria-controls="talk" data-tip="放大对话">
+      <svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg>
+    </button>
+    <button type="button" id="pin" aria-label="帮我办" aria-describedby="pin-action pin-guide" data-tip="帮我办">
+      <b>帮我办</b><svg class="paper" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-team"/></svg>
+    </button>
+    <span class="rail-grip" aria-hidden="true" data-tip="拖动换边"></span>
+  </div>
+  <span id="pin-guide" class="sr">点击直接办理当前业务。长按或按住空格蓄力，松开起飞。悬停显示拖动手柄，按住浮签拖动可换边。键盘方向键移动，Home 键复位。</span>
+  <span id="pin-action" class="sr"></span>
+
+  <aside id="talk" aria-label="帮我办对话" hidden>
+    <div class="talk-head">
+      <img src="plane.svg" width="26" height="26" alt="">
+      <h2>帮我办</h2>
+      <button type="button" id="talk-engine" data-state="demo" aria-controls="model-panel">Codex · 演示</button>
+      <button type="button" class="ib" id="talk-new" aria-label="新建对话" title="新建对话"><svg class="ic" aria-hidden="true"><use href="#i-compose"/></svg></button>
+      <button type="button" class="ib" id="talk-min" aria-label="缩小对话" title="缩小对话"><svg class="ic" aria-hidden="true"><use href="#i-shrink"/></svg></button>
+    </div>
+    <div id="talk-body">
+    <div class="talk-flow">
+      <button type="button" id="talk-explore" aria-label="探索当前流程">
+        <svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>
+        <span><b>探索当前流程</b><small id="talk-context"></small></span>
+      </button>
+      <button type="button" id="talk-trail" aria-expanded="false" aria-controls="talk-steps">
+        <span></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </button>
+    </div>
+    <div id="talk-path" hidden>
+      <section id="talk-shared" aria-label="模型可见范围">
+        <b><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>探索时模型能看到什么</b>
+        <p id="talk-summary"></p>
+        <small>只传步骤和空项名称。资料与对话原文留在本机。</small>
+      </section>
+      <div><b>本次办理记录</b><button id="talk-clear" type="button">清空记录</button></div>
+      <ol id="talk-steps"></ol>
+      <p>完整记录仅自己可见，最多保留最近 12 步。</p>
+    </div>
+    <div id="talk-scroll">
+      <div id="talk-welcome">
+        <p id="talk-intro"></p>
+        <div id="talk-prompts" role="group" aria-label="高频办理"></div>
+      </div>
+      <div id="talk-log" role="log" aria-label="本次对话" aria-live="polite"></div>
+      <p id="talk-pending" role="status" hidden></p>
+    </div>
+    <div class="talk-tools">
+      <button type="button" id="talk-support"><svg class="ic" aria-hidden="true"><use href="#i-headset"/></svg>咨询人工客服</button>
+      <button type="button" id="talk-model" aria-controls="model-panel"><svg class="ic" aria-hidden="true"><use href="#i-tune"/></svg>配置大模型</button>
+    </div>
+    <form id="talk-form" autocomplete="off">
+      <textarea id="talk-text" maxlength="400" rows="1" placeholder="输入你想办的事…" aria-label="对话内容"></textarea>
+      <button type="submit" id="talk-send" aria-label="发送消息"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+    </form>
+    <p id="talk-notice" role="status"></p>
+    </div>
+    <form id="model-panel" hidden autocomplete="off" aria-labelledby="model-title">
+      <div class="model-top">
+        <button type="button" class="ib" id="model-back" aria-label="返回对话"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+        <h3 id="model-title">配置大模型</h3>
+      </div>
+      <label class="model-choice">
+        <span><b>Codex</b><small>使用本机 Codex 登录状态</small></span>
+        <input type="radio" name="provider" value="codex" checked>
+      </label>
+      <label class="model-choice">
+        <span><b>DeepSeek</b><small>使用 DeepSeek API Key</small></span>
+        <input type="radio" name="provider" value="deepseek">
+      </label>
+      <label id="model-key-field" hidden>DeepSeek API Key
+        <input type="password" id="model-key" autocomplete="off" maxlength="256" spellcheck="false" data-1p-ignore placeholder="若本机已配置，可不填" disabled>
+      </label>
+      <p id="model-note"></p>
+      <p id="model-result" role="status"></p>
+      <button type="submit" id="model-apply" class="primary">测试并使用</button>
+    </form>
+  </aside>
+
+  <dialog id="profile-dialog" aria-labelledby="profile-heading" aria-describedby="profile-privacy">
+    <form id="profile-form" method="dialog" autocomplete="off">
+      <div class="profile-head">
+        <h2 id="profile-heading" tabindex="-1" autofocus><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg>个人资料</h2>
+        <button class="ib" type="button" id="profile-close" aria-label="关闭个人资料"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <p id="profile-privacy">请填虚构资料。刷新后清除，企业看板看不到这些内容。</p>
+      <div class="profile-grid">
+        <label>姓名<input id="profile-name" maxlength="44" placeholder="示例姓名"></label>
+        <label>手机号<input id="profile-phone" type="tel" maxlength="20" placeholder="示例手机号"></label>
+        <div class="wide identity-field">
+          <label for="profile-identity">身份证号 <small>选填，开票无需提供</small></label>
+          <input id="profile-identity" type="password" maxlength="18" placeholder="仅使用示例号码" autocomplete="off" data-1p-ignore>
+          <button type="button" class="ib" id="reveal-id" aria-label="显示身份证号" aria-controls="profile-identity"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+        </div>
+      </div>
+      <fieldset class="profile-type">
+        <legend>默认发票抬头</legend>
+        <label><input type="radio" name="profile-kind" value="enterprise" checked>企业</label>
+        <label><input type="radio" name="profile-kind" value="personal">个人</label>
+      </fieldset>
+      <div class="profile-grid">
+        <label class="wide" id="profile-company">企业抬头<input id="profile-title" maxlength="44" placeholder="示例企业名称"></label>
+        <label class="wide" id="profile-number">纳税人识别号<input id="profile-tax" spellcheck="false" minlength="15" maxlength="20" placeholder="15 至 20 位示例识别号"></label>
+        <p class="wide" id="profile-personal" hidden>开具个人发票时，助手会用上方姓名填写抬头。</p>
+        <label class="wide">接收邮箱<input id="profile-email" type="email" maxlength="65" placeholder="finance@example.com"></label>
+      </div>
+      <div id="profile-note" role="status"></div>
+      <div class="profile-actions">
+        <button class="quiet" type="button" id="profile-clear">清空资料</button>
+        <button class="secondary" type="button" id="profile-example">恢复示例</button>
+        <button class="primary" type="submit">保存资料</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="workspace">
+    <aside id="drawer" aria-label="帮我办助手" hidden>
+      <div class="cap">
+        <h2><img src="plane.svg" width="25" height="25" alt="">帮我办</h2>
+        <button class="ib" data-op="close" title="收起助手" aria-label="收起助手"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      </div>
+      <div id="panel"></div>
+    </aside>
+
+    <main class="portal" aria-label="晴海通信网上营业厅">
+      <header class="portal-head">
+        <div class="org">
+          <svg aria-hidden="true" viewBox="0 0 40 40" width="35" height="35">
+            <path d="M4 15A17 17 0 0 1 36 14C23 6 15 24 4 15Z" fill="#2072e2"/>
+            <path d="M3 18C19 27 22 7 37 17L37 23C23 14 18 34 3 24Z" fill="#0bb5c9"/>
+            <path d="M4 27C18 35 25 18 36 26A17 17 0 0 1 4 27Z" fill="#1757c6"/>
+          </svg>
+          <b>晴海通信</b><span>网上营业厅</span>
+        </div>
+        <div class="customer"><span id="phone">186 •••• 3952</span><button id="logout" data-op="login">退出登录</button></div>
+      </header>
+      <nav id="portal-nav" aria-label="营业厅业务">
+        <button data-page="bill" aria-label="话费账单" aria-current="page"><span>话费</span>账单</button>
+        <button data-page="invoice" aria-label="电子发票"><span>电子</span>发票</button>
+        <button data-page="batch" aria-label="报销明细">报销<span>明细</span></button>
+        <button data-page="plan" aria-label="套餐余量"><span>套餐</span>余量</button>
+        <button data-page="support" aria-label="在线客服"><span>在线</span>客服</button>
+      </nav>
+      <div id="page"></div>
+    </main>
+  </div>
+  <div id="pointer" hidden aria-hidden="true"><svg viewBox="0 0 36 38" width="31" height="33"><path d="M3 3Q2 1 5 2L31 15Q34 17 30 18L19 20L14 32Q13 35 11 32Z" fill="#215bfa" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg><span>帮我办</span></div>
+  <div id="task-bar" hidden><span id="running" role="status"></span><button data-op="stop">停止</button></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <footer><span>晴海通信为虚构运营商，账期固定在 2026 年 12 月。</span><a href="lab.html" target="_blank" rel="noopener">品牌与原型 <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="insights.html#live" target="_blank" rel="opener">企业看板 <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></footer>
+</body>
+</html>
