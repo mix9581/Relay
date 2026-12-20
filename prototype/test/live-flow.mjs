@@ -90,6 +90,53 @@ async function scenario(run, mobile = false) {
   }
 }
 
+test('本机报告显示登录卡点与停止次数，分开统计，不推断开票成功', () =>
+  scenario(async (page) => {
+    await page.goto(new URL('insights.html', local).href)
+    const base = {
+      at: '2026-06-01T03:00:00.000Z',
+      source: '中国联通',
+      page: '电子发票',
+      intent: '准备月结发票',
+      action: '业务办理',
+    }
+    async function loadReport(results) {
+      await page.getByRole('button', { name: '导入数据' }).first().click()
+      const data = {
+        schema: 'relay.local-service-report.v1',
+        scope: 'single-browser',
+        records: results.map((result) => ({ ...base, result })),
+      }
+      await page.locator('input[type=file]').setInputFiles({
+        name: 'synthetic.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(data)),
+      })
+      await page.locator('.insight').filter({ hasText: base.intent }).waitFor()
+    }
+    await loadReport(['已停止', '需本人登录'])
+    const insight = page.locator('.insight')
+    assert.match(await insight.innerText(), /准备月结发票.*1 次办理需要本人登录/)
+    assert.match(await insight.innerText(), /中国联通 · 电子发票/)
+    await insight.getByRole('button').click()
+    assert.equal(await page.locator('tbody tr').count(), 2)
+    await page.getByRole('button', { name: '流程卡点' }).first().click()
+    assert.deepEqual(await page.locator('table').first().locator('tbody td').allTextContents(), [
+      '中国联通 · 准备月结发票', '电子发票', '1', '1',
+    ])
+    await page.getByRole('button', { name: '业务转化' }).first().click()
+    assert.match(await page.locator('body').innerText(), /转化数据缺口/)
+    assert.deepEqual(await page.locator('tbody td').allTextContents(), [
+      '中国联通 · 准备月结发票', '2', '0', '0', '1', '1', '0',
+    ])
+    await loadReport(['已停止', '已停止'])
+    assert.match(await insight.innerText(), /准备月结发票.*2 次办理已停止/)
+    assert.doesNotMatch(await insight.innerText(), /登录|流失/)
+    await page.reload()
+    await page.getByRole('button', { name: '导入数据' }).first().waitFor()
+    assert.doesNotMatch(await page.locator('body').innerText(), /本机报告/)
+  }))
+
 async function status(view, expected) {
   const board = view.locator('.live-board[data-status="' + expected + '"]')
   await board.waitFor({ state: 'visible', timeout: expected === 'stalled' ? 13000 : 7000 })
