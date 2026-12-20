@@ -606,7 +606,7 @@
     const info = profile.read()
     return ['title', 'tax'].some(key => s[key].trim() && s[key].trim() !== info[key].trim())
   }
-  function invoiceSteps() {
+  function invoiceSteps(only) {
     const info = profile.read()
     const fields = [
       ['title', s.enterprise ? info.title : info.name, s.enterprise ? 'aiTitle' : 'aiName', '发票抬头'],
@@ -630,6 +630,7 @@
     }
     if (fields.some(([key]) => s[key])) live.mark('retained')
     for (const [key, value, event, name] of fields) {
+      if (only && !only.includes(key)) continue
       if (s[key].trim() || !value) continue
       steps.push({
         label: '填写' + name,
@@ -673,7 +674,7 @@
       },
     }))
   }
-  async function start(task) {
+  async function start(task, only) {
     if (!s.logged) return signInHint()
     if (s.mode === 'running' || !Object.hasOwn(tasks, task)) return
     talk.minimize()
@@ -682,7 +683,8 @@
       page('invoice')
       return showToast('该月已模拟开票，可换一个账期')
     }
-    if (task === 'invoice' && differentCompany() && (!s.title.trim() || !s.tax.trim())) {
+    const needsCompany = !only || only.some(key => key === 'title' || key === 'tax')
+    if (task === 'invoice' && needsCompany && differentCompany() && (!s.title.trim() || !s.tax.trim())) {
       if (!invoiceOpen()) page('invoice')
       const message = '抬头或税号与个人资料不符，请核对后手动补齐。'
       $('#handover span').textContent = message
@@ -695,8 +697,8 @@
     const inForm = task === 'invoice' && invoiceOpen()
     record('help')
     if (inForm) live.mark('assist')
-    Object.assign(s, { mode: 'running', task, step: 0 })
-    s.steps = task === 'invoice' ? invoiceSteps() : otherSteps(task)
+    Object.assign(s, { mode: 'running', task, only, step: 0 })
+    s.steps = task === 'invoice' ? invoiceSteps(only) : otherSteps(task)
     for (const [i, step] of s.steps.entries()) {
       s.step = i
       paintPanel()
@@ -716,6 +718,17 @@
       s.mode = 'home'
       paintPanel()
       const problem = firstProblem()
+      if (only && problem && !only.includes(problem.id)) {
+        s.checked = false
+        const missing = firstProblem(only)
+        if (missing?.value.trim()) return needsInfo(missing)
+        live.mark(missing ? 'missing' : 'scoped')
+        if (!missing) record('fill')
+        const message = missing ? '指定项目缺少资料，其他内容已保留。' : '已核对指定项目，其他内容未改动。'
+        $('#handover span').textContent = message
+        showToast(message)
+        return
+      }
       if (problem) return needsInfo(problem)
       s.checked = true
       record('fill')
@@ -804,8 +817,8 @@
   function invoiceOpen() {
     return s.logged && s.view === 'invoice' && !s.issued.includes(s.month)
   }
-  function firstProblem() {
-    return ['title', 'tax', 'email']
+  function firstProblem(keys = ['title', 'tax', 'email']) {
+    return keys
       .map((id) => $('#' + id))
       .find(
         (el) =>
@@ -831,6 +844,7 @@
     s.mode = 'home'
     switchView(view)
     const changed = month !== s.month
+    if (changed) clearForm()
     s.month = month
     if (previous !== view) record('view')
     else if (changed) record('month')
@@ -954,7 +968,7 @@
       case 'task':
         return start(btn.dataset.task)
       case 'retry':
-        return start(s.task)
+        return start(s.task, s.only)
       case 'open-service':
         return page('support')
       case 'transfer':
@@ -1118,7 +1132,7 @@
   }
 
   // Both engines select from these page operations. Sending and final confirmation stay manual.
-  async function handleIntent({ action, month, kind, reply }) {
+  async function handleIntent({ action, month, kind, reply }, scope = {}) {
     const m = month || s.month
     if (!s.logged) return '请先登录模拟账户。'
     if (s.mode === 'running') return '请等当前业务完成。'
@@ -1126,10 +1140,12 @@
     if (!months.includes(m)) return '可选账期为 2026 年 6 至 11 月。'
     if (action === 'invoice') {
       if (s.issued.includes(m)) return m + ' 月已经模拟开票，可以换个账期。'
-      const changeKind = kind !== 'keep' && s.enterprise !== (kind === 'enterprise')
-      if (changeKind && (s.manual.has('title') || s.manual.has('tax'))) {
+      const currentKind = m === s.month ? s.enterprise : profile.read().enterprise
+      const changeKind = kind !== 'keep' && currentKind !== (kind === 'enterprise')
+      if (changeKind && (scope.fields || (m === s.month && (s.manual.has('title') || s.manual.has('tax'))))) {
         return '已保留你手填的抬头和税号。要换抬头类型，请先在开票页亲自切换。'
       }
+      if (!currentKind && scope.fields?.includes('tax')) return '个人发票不需要税号，已保留原样。'
       talk.minimize()
       if (m !== s.month) page(s.view, m)
       if (changeKind) {
@@ -1142,8 +1158,9 @@
         if (invoiceOpen()) live.mark('kind')
         paintPage()
       }
-      await start('invoice')
+      await start('invoice', scope.fields)
       if (s.mode === 'stopped' || !invoiceOpen()) return '已停止，未提交。'
+      if (scope.fields && !s.checked) return $('#handover span').textContent
       return m + ' 月' + (s.enterprise ? '企业' : '个人') + '发票，金额 ' + total(m) +
         ' 元。' + (s.checked ? '已预填，请在页面核对并确认。' : '请补全高亮的资料。')
     }
@@ -1164,11 +1181,11 @@
     if (action === 'batch') {
       talk.minimize()
       s.downloaded = false
-      s.months = [...reportMonths]
+      s.months = scope.reports || (s.months.length ? s.months : [...reportMonths])
       page('batch', s.month, true)
       record('detail')
       pointAt($('#summary'), false)
-      return '已整理 9 至 11 月的账单，共 ' + reportMonths.reduce((sum, n) => sum + total(n), 0) + ' 元。可以在页面下载明细。'
+      return '已整理 ' + s.months.join('、') + ' 月的账单，共 ' + s.months.reduce((sum, n) => sum + total(n), 0) + ' 元。可以在页面下载明细。'
     }
     return '可以帮你查话费、预填发票或整理报销明细。'
   }

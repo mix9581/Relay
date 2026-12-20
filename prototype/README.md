@@ -36,3 +36,15 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory prototype/public
 - [品牌与原型](public/lab.html) 和 [第三方声明](public/notices.txt) 随静态版一起提供。
 
 团队作品参加 BayHack 2026 大湾区黑客松 · 产业协作 · 软件赛道。
+
+## 复测这次办理的范围
+
+在发票页试「只填邮箱」。中途停止再继续也只补邮箱。「税号我来填」会暂停。选另一个月份，检查抬头、邮箱以及右侧 AI 步数都没有沿用上一张发票。去报销页试「汇总 10 月报销单」，只有 10 月会被勾选。
+
+要运行[浏览器回归测试](test/live-flow.mjs)，请准备 Node.js 22.15 以上版本和桌面版 Google Chrome。在仓库根目录运行以下命令。测试使用临时浏览器、虚构信息和模拟模型请求，不使用日常浏览器资料。
+
+```sh
+cd prototype
+npm ci --ignore-scripts
+npm test
+```

@@ -23,6 +23,8 @@
     aiTax: ["AI", "填写纳税人识别号", 1, "纳税人识别号"],
     aiEmail: ["AI", "填写接收邮箱", 1, "接收邮箱"],
     retained: ["系统", "保留已填写的内容", 1, "开票资料"],
+    scoped: ["系统", "已核对指定项，其余由本人填写", 1, "开票资料"],
+    missing: ["系统", "指定项缺少预填资料", 1, "开票资料"],
     stopped: ["用户", "停止帮办，保留已填项", 1, "开票资料"],
     badTitle: ["系统", "发票抬头未填", 1, "发票抬头"],
     badTax: ["系统", "识别号缺失或格式有误", 1, "纳税人识别号"],
@@ -56,6 +58,11 @@
       if (!isCode(code)) return;
       this.advance(now);
       let run = this.runs[0];
+      if (code === "period" && run && !finished(run) && run.marks.some(([key]) => key !== "enter" && key !== "period")) {
+        this.record("exit", now, at);
+        this.record("enter", now, at);
+        run = this.runs[0];
+      }
       if (!run || finished(run)) {
         if (code !== "enter" && code !== "help" && code !== "assist") return;
         run = { at, ms: 0, marks: [] };

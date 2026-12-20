@@ -20,11 +20,40 @@
   const explore = $('#talk-explore')
   const warning = local ? '仅模拟办理，请勿输入真实资料' : '演示模式 · 未连接真实大模型'
 
-  // Free text stays in this card. Only a bounded action, not a rewritten sentence, leaves it.
+  // The field and report scope stay in this tab, including when a model is connected.
+  function requestedFields(q) {
+    const limit = /(?:只|仅|光)(?:要|用|需要|想|帮我|替我|给我|需|把|请|再)*(?:补齐|补全|补|预?填(?:写|好|上|一下)?|写|输入|代填)|只要|只需(?:要)?|仅限|限于|只用/g
+    const parts = q.split(limit)
+    const target = parts.at(-1).replace(/[，,。!？?]+$/, '')
+    if (parts.length > 2 || /任选|或者|其余|其他|还是|剩下|或/.test(target)) return null
+    if (parts.length === 1 && !/填|补|代写|输入/.test(q)) return []
+    const names = {
+      title: /(?:发票|公司|企业|单位|个人)?抬头|姓名|(?:公司|企业|单位)名称?/,
+      tax: /税号|(?:纳税人)?识别号|(?:统一社会)?信用代码/,
+      email: /(?:接收|收件|接收发票的?)?(?:邮箱|电子邮件|邮件地址|e-?mail)(?:地址)?/i,
+    }
+    if (parts.length === 1) {
+      return Object.keys(names).filter(key => names[key].test(target))
+    }
+    if (/^(?:空(?:格|项|栏)?|(?:发票|开票)?(?:资料|信息|表单))$/.test(target)) return []
+    // Every item after “只填” must be a field name, never a clause mentioning that field.
+    const items = target.replace(/^(?:我的|一下)/, '').replace(/(?:就好|即可|就行|吧)$/, '').split(/、|和|以及|及|与|,/)
+    const fields = items.map(item => Object.keys(names).find(key => item.match(names[key])?.[0] === item))
+    return fields.includes(undefined) ? null : [...new Set(fields)]
+  }
+
   function classify(message, page, topic) {
-    const q = message.normalize('NFKC').replace(/\s/g, '').replace(/(?:先别|先不|不要|无需|别|不)提交/g, '')
+    const q = message.normalize('NFKC').replace(/\s/g, '')
+      .replace(/(?:先别|先不|不要|不用|无需|不必|别|不)(?:自动|直接)?提交/g, '')
+      .replace(/(\d{4})[-./](\d{1,2})(?!\d)(?:月)?/g, '$1年$2月')
     const none = (reply) => ({ action: 'none', reply })
-    if (/取消|不用|无需|不必|不想|不需要|不开|别开|(?<!要)不要|别填|别转|不转|别帮|停止|先不|提交|付费|付款|支付|直接发给|直接发送/.test(q)) {
+    const preparation = q.replace(/(?:由)?我(?:自己|本人)?(?:来)?(?:核对|确认|提交)(?!开票)/g, '')
+    if (/除|以外|之外|留空|留白|留着|空着|略过|忽略|跳过|隐去|保留|保持|维持|照旧|手(?:动)?填|自(?:己)?填|亲自填|我(?:自己|本人)?来|由我|给我留|我负责|我手动|自己(?:来|手动|输入|补|处理|完成|写)|我填|本人填/.test(preparation.replace(/(?:帮|替|给|为)我填/g, ''))) {
+      return none('已保留原样。可以直接指定要填的项目，例如「只填邮箱」。')
+    }
+    const command = q.replace(/(?:由)?我(?:本人|自己)?来提交(?:[。!，,]|$)/g, '')
+      .replace(/能不能|可不可以|要不要|需不需要|区别|差别|识别号/g, '')
+    if (/取消|不|勿|禁止|别|没(?:有)?(?:说|让|叫|要|请|同意|允许|授权|要求|打算|决定)|无[需须]|未授权|拒绝|等我|暂停|停止|提交|确认开票|付费|付款|支付|发给|发送/.test(command)) {
       return none('没有提交或发送任何内容。需要我帮你准备资料时，告诉我就好。')
     }
     if (/客服|人工/.test(q) && /时间|几点|上班|下班|在线吗/.test(q)) {
@@ -34,16 +63,18 @@
       return none('在模拟营业厅，个人发票用姓名作抬头，企业发票需要企业抬头和税号。两种都要填写接收邮箱。')
     }
     if (/开通|退订|充值|购买|热点|办理套餐/.test(q)) return none('这里可以查账、查余量或预填发票，暂不支持这项业务。')
-    const match = q.match(/(\d+|十[一二]?|[一二三四五六七八九])月/)
+    const dates = [...q.matchAll(/(\d+|十[一二]?|[一二三四五六七八九])月|上上?个?月|这个?月|本月|当月/g)]
+    const match = dates.find(entry => entry[1])
     const cn = '零 一 二 三 四 五 六 七 八 九 十 十一 十二'.split(' ')
     const month = match ? Number(match[1]) || cn.indexOf(match[1]) : /上上个?月/.test(q) ? 10 :
       /上个?月/.test(q) ? 11 : /这个?月|本月|当月/.test(q) ? 12 : page.month
-    const kind = /个人(?!资料|信息|档案|中心)/.test(q) ? 'personal' : /公司|企业|单位/.test(q) ? 'enterprise' : 'keep'
+    const target = q.replace(/(?:个人|公司|企业|单位)的?(?:资料|信息|档案|中心|账户)/g, '')
+    const kind = /个人/.test(target) ? 'personal' : /公司|企业|单位/.test(target) ? 'enterprise' : 'keep'
     let action
     if (/客服|人工|投诉/.test(q)) action = 'support'
-    else if (/报销单|报销明细|汇总|批量|三个月|整理账单|下载账单/.test(q)) action = 'batch'
+    else if (/报销单|报销明细|汇总|批量|三个月|(?:整理|下载|导出).*账单/.test(q)) action = 'batch'
     else if (/发票|开票|开一张|抬头|税号|帮我开(?=\d+月|上个?月|这张)/.test(q)) action = 'invoice'
-    else if (page.view === 'invoice' && /预填|帮我填|填好|填写|补全|补齐/.test(q)) action = 'invoice'
+    else if (page.view === 'invoice' && /预填|帮我填|填好|填写|补全|补齐|(?:填|补)(?:接收)?(?:邮箱|电子邮件|单位名称|公司名称|企业名称|纳税人识别号)/.test(q)) action = 'invoice'
     else if (/余额|余量|还剩|剩余|套餐|流量还/.test(q)) action = 'plan'
     else if (page.view === 'invoice' && /^(帮我办|继续|就这么办|办理|帮我办理)$/.test(q)) action = 'invoice'
     else if (/话费|账单|多少钱|费用|对比|贵了|多了|为什么|明细|差额|扣费/.test(q)) action = 'explain'
@@ -52,12 +83,19 @@
       action = page.view === 'invoice' ? 'invoice' : topic !== 'none' ? topic : page.view === 'bill' ? 'explain' : undefined
     }
     if (!action) return { action: 'none', month: 0, kind: 'keep', mode: 'guide' }
-    if (!['plan', 'batch'].includes(action) &&
+    if (['invoice', 'batch', 'support'].includes(action) &&
+        (dates.length > 1 || /[\d一二三四五六七八九十](?:、|和|与|及|或|到|至|,|[-~/])(?:\d+|[一二三四五六七八九十]+)月/.test(q))) {
+      return none('请先选定一个账期。需要多个月的明细，可以在报销页逐月勾选。')
+    }
+    if (action !== 'plan' &&
         (month < 6 || month > 11 || /去年|前年|明年|(?:^|\D)(?!2026)\d{4}年/.test(q))) {
       return none('目前可以查看或预填 2026 年 6 至 11 月的账单和发票。')
     }
+    if (action === 'invoice' && kind === 'personal' && /企业|公司|单位|税号|识别号/.test(target)) {
+      return none('请先确认要开个人发票还是企业发票。个人发票不填税号。')
+    }
     const requested = {
-      invoice: /(?:帮我|替我|给我|我要|请|那就|直接)(?:预?填|补|开|办)|^(?:预填|填写|补齐|开具|开发票|开票|开一张|换成|改成|继续|就这么办|办理)|请.*(?:帮我|替我)开/,
+      invoice: /(?:帮我|替我|给我|我要|请|那就|直接)(?:预?填|补|开|办)|^(?:请)?(?:只|仅)?(?:预?填|补齐|补全|补邮箱|补税号|开具|开发票|开票|开一张|换成|改成|继续|就这么办|办理)|请.*(?:帮我|替我)开/,
       support: /(?:转|找|接入|呼叫|联系|咨询)(?:一下|个)?(?:人工|客服)|帮我(?:转|找|联系)/,
       batch: /整理|汇总|下载|导出|生成/,
     }
@@ -65,10 +103,33 @@
       (requested[action] && (/多少|几次|几分钟|多钱|多快|能否办理/.test(q) ||
         (/[吗么][?。!]*$/.test(q) && !/(?:能不能|能否|可以)?(?:帮我|替我|给我)/.test(q))))
     const explicit = requested[action]?.test(q) ?? true
-    const readOnly = !explicit || question || (/探索/.test(q) && !/帮我(?:预?填|开|办|查|转)/.test(q))
+    const history = /记录|历史|失败|之前|刚才|上一笔|上次|刚刚|已经|错了|过了|办过|填过|填完了|填好了|有没有|对吗|成功了吗|进度|状态|请问|想知道|想问|想咨询/.test(q) ||
+      (requested[action] && /查一下|先看看/.test(q))
+    const exploring = /探索|了解|介绍|演示|教我|看一下流程/.test(q) &&
+      !/(?:然后|再|之后|并且|接着)(?:请)?(?:帮我|替我|给我)(?:预?填|补|开|办|查|转)/.test(q)
+    const readOnly = !explicit || question || history || exploring ||
+      (action === 'support' && /能不能|是否|可以吗|可以转|能转|[?]/.test(q))
     const done = (action === 'invoice' && page.state === 'issued' && month === page.month) ||
       (action === 'support' && page.state === 'sent') || (action === 'batch' && page.state === 'downloaded')
+    const scope = {}
+    if (action === 'invoice' && !readOnly) {
+      if (/身份证|证件|手机|电话|联系号码|验证码|密码|银行|开户行|地址|金额|日期|开票时间/.test(q.replace(/(?:邮箱|邮件)地址/g, ''))) {
+        return none('此处只支持发票抬头、企业税号和接收邮箱。')
+      }
+      const fields = requestedFields(q)
+      if (!fields) return none('请指定要填的抬头、税号或邮箱。')
+      if (fields.length) scope.fields = fields
+    }
+    if (action === 'batch' && !readOnly) {
+      if (dates.length && month < 9) return none('模拟报销单可选择 9 至 11 月。')
+      if (dates.length) scope.reports = [month]
+      else if (/(?:三|3)个月|全部/.test(q)) scope.reports = [9, 10, 11]
+      else if (/(?:\d+|[一二两四五六七八九十]+)个月|季度|半年|全年/.test(q)) {
+        return none('请在报销页勾选需要的月份，我只汇总已选的账单。')
+      }
+    }
     return {
+      scope,
       action, month: ['invoice', 'explain'].includes(action) ||
         (action === 'support' && (match || /上个?月|上上月/.test(q))) ? month : 0,
       kind: action === 'invoice' ? kind : 'keep', mode: readOnly || done ? 'guide' : 'prepare',
@@ -429,7 +490,7 @@
       notice()
       const request = new AbortController()
       const context = taskContext(snapshot)
-      const goal = exploring || shortcut ? null : classify(message, snapshot, topic)
+      const { scope, ...goal } = exploring || shortcut ? {} : classify(message, snapshot, topic)
       pending = request
       line('user', exploring ? '探索当前流程 · ' + label : message)
       try {
@@ -462,7 +523,7 @@
           return
         }
         if (!intent.month) intent.month = month
-        const reply = await run(intent)
+        const reply = await run(intent, shortcut === 'batch' ? { reports: [9, 10, 11] } : scope)
         if (pending !== request) return
         const active = read()
         const action = active.view === 'bill' ? 'explain' : active.view
